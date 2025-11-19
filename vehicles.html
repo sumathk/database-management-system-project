@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="vehicles">
+    <h2>Vehicles</h2>
+    
+    <div class="add-form">
+        <h3>Add New Vehicle</h3>
+        <form method="POST" action="{{ url_for('add_vehicle') }}">
+            <select name="customer_id" required>
+                <option value="">Select Customer</option>
+                {% for customer in customers %}
+                <option value="{{ customer.id }}">{{ customer.name }}</option>
+                {% endfor %}
+            </select>
+            <input type="text" name="make" placeholder="Make" required>
+            <input type="text" name="model" placeholder="Model" required>
+            <input type="number" name="year" placeholder="Year" min="1900" max="2030">
+            <input type="text" name="vin" placeholder="VIN">
+            <input type="text" name="license_plate" placeholder="License Plate">
+            <button type="submit">Add Vehicle</button>
+        </form>
+    </div>
+    
+    <div class="vehicle-list">
+        <h3>Vehicle List</h3>
+        {% if vehicles %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Make</th>
+                    <th>Model</th>
+                    <th>Year</th>
+                    <th>VIN</th>
+                    <th>License Plate</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for vehicle in vehicles %}
+                <tr>
+                    <td>{{ vehicle.id }}</td>
+                    <td>{{ vehicle.customer_name }}</td>
+                    <td>{{ vehicle.make }}</td>
+                    <td>{{ vehicle.model }}</td>
+                    <td>{{ vehicle.year or 'N/A' }}</td>
+                    <td>{{ vehicle.vin or 'N/A' }}</td>
+                    <td>{{ vehicle.license_plate or 'N/A' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No vehicles found.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

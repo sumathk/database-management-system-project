@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="repairs">
+    <h2>Repair Orders</h2>
+    
+    <div class="actions">
+        <a href="{{ url_for('add_repair_form') }}" class="btn">Add New Repair</a>
+    </div>
+    
+    <div class="repair-list">
+        <h3>Repair Orders</h3>
+        {% if repairs %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Vehicle</th>
+                    <th>Description</th>
+                    <th>Estimated Cost</th>
+                    <th>Actual Cost</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for repair in repairs %}
+                <tr>
+                    <td>{{ repair.id }}</td>
+                    <td>{{ repair.customer_name }}</td>
+                    <td>{{ repair.make }} {{ repair.model }}</td>
+                    <td>{{ repair.description }}</td>
+                    <td>${{ "%.2f"|format(repair.estimated_cost) if repair.estimated_cost else 'N/A' }}</td>
+                    <td>${{ "%.2f"|format(repair.actual_cost) if repair.actual_cost else 'N/A' }}</td>
+                    <td class="status-{{ repair.status }}">{{ repair.status.replace('_', ' ').title() }}</td>
+                    <td>{{ repair.created_at.strftime('%Y-%m-%d') }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('update_repair_status', repair_id=repair.id) }}" class="status-form">
+                            <select name="status">
+                                <option value="pending" {% if repair.status == 'pending' %}selected{% endif %}>Pending</option>
+                                <option value="in_progress" {% if repair.status == 'in_progress' %}selected{% endif %}>In Progress</option>
+                                <option value="completed" {% if repair.status == 'completed' %}selected{% endif %}>Completed</option>
+                                <option value="cancelled" {% if repair.status == 'cancelled' %}selected{% endif %}>Cancelled</option>
+                            </select>
+                            {% if repair.status != 'completed' %}
+                            <input type="number" name="actual_cost" step="0.01" placeholder="Actual Cost" style="width: 100px;">
+                            {% endif %}
+                            <button type="submit">Update</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No repair orders found.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

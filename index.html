@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard">
+    <h2>Dashboard</h2>
+    
+    <div class="stats">
+        <div class="stat-card">
+            <h3>Total Customers</h3>
+            <p>{{ customer_count }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Total Vehicles</h3>
+            <p>{{ vehicle_count }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Active Repairs</h3>
+            <p>{{ active_repairs }}</p>
+        </div>
+    </div>
+    
+    <div class="recent-repairs">
+        <h3>Recent Repair Orders</h3>
+        {% if recent_repairs %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Vehicle</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for repair in recent_repairs %}
+                <tr>
+                    <td>{{ repair.id }}</td>
+                    <td>{{ repair.customer_name }}</td>
+                    <td>{{ repair.make }} {{ repair.model }} ({{ repair.license_plate }})</td>
+                    <td>{{ repair.description[:50] }}{% if repair.description|length > 50 %}...{% endif %}</td>
+                    <td class="status-{{ repair.status }}">{{ repair.status.replace('_', ' ').title() }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No recent repair orders.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

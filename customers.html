@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="customers">
+    <h2>Customers</h2>
+    
+    <div class="add-form">
+        <h3>Add New Customer</h3>
+        <form method="POST" action="{{ url_for('add_customer') }}">
+            <input type="text" name="name" placeholder="Customer Name" required>
+            <input type="tel" name="phone" placeholder="Phone">
+            <input type="email" name="email" placeholder="Email">
+            <textarea name="address" placeholder="Address"></textarea>
+            <button type="submit">Add Customer</button>
+        </form>
+    </div>
+    
+    <div class="customer-list">
+        <h3>Customer List</h3>
+        {% if customers %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Address</th>
+                    <th>Joined</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for customer in customers %}
+                <tr>
+                    <td>{{ customer.id }}</td>
+                    <td>{{ customer.name }}</td>
+                    <td>{{ customer.phone or 'N/A' }}</td>
+                    <td>{{ customer.email or 'N/A' }}</td>
+                    <td>{{ customer.address or 'N/A' }}</td>
+                    <td>{{ customer.created_at.strftime('%Y-%m-%d') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No customers found.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
